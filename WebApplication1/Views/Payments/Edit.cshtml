@@ -1,0 +1,9 @@
+@model WebApplication1.Models.Payment
+@{ ViewData["Title"]="Edit Payment"; ViewData["ActiveController"]="Payments"; }
+<h2>Edit Payment</h2>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="BillId" class="form-label"></label><select asp-for="BillId" class="form-select" asp-items="ViewBag.BillId"></select><span asp-validation-for="BillId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="PaymentMethod" class="form-label"></label><select asp-for="PaymentMethod" asp-items="Html.GetEnumSelectList<PaymentMethod>()" class="form-select"></select><span asp-validation-for="PaymentMethod" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Amount" class="form-label"></label><input asp-for="Amount" class="form-control" /><span asp-validation-for="Amount" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Status" class="form-label"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<PaymentStatus>()" class="form-select"></select><span asp-validation-for="Status" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Save</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

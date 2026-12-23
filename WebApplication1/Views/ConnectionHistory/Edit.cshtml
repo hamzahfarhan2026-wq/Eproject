@@ -1,0 +1,10 @@
+@model WebApplication1.Models.ConnectionHistory
+@{ ViewData["Title"]="Edit Connection History"; ViewData["ActiveController"]="ConnectionHistory"; }
+<h2>Edit Connection History</h2>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="CustomerConnectionId" class="form-label"></label><select asp-for="CustomerConnectionId" class="form-select" asp-items="ViewBag.CustomerConnectionId"></select><span asp-validation-for="CustomerConnectionId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="OldStatus" class="form-label"></label><input asp-for="OldStatus" class="form-control" /><span asp-validation-for="OldStatus" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="NewStatus" class="form-label"></label><input asp-for="NewStatus" class="form-control" /><span asp-validation-for="NewStatus" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ChangedByEmployeeId" class="form-label"></label><select asp-for="ChangedByEmployeeId" class="form-select" asp-items="ViewBag.ChangedByEmployeeId"></select><span asp-validation-for="ChangedByEmployeeId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Remarks" class="form-label"></label><textarea asp-for="Remarks" class="form-control"></textarea><span asp-validation-for="Remarks" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Save</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

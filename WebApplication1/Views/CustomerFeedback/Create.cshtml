@@ -1,0 +1,9 @@
+@model WebApplication1.Models.CustomerFeedback
+@{ ViewData["Title"]="Create Customer Feedback"; ViewData["ActiveController"]="CustomerFeedback"; }
+<h2>Create Customer Feedback</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="CustomerId" class="form-label"></label><select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId"></select><span asp-validation-for="CustomerId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Rating" class="form-label"></label><input asp-for="Rating" class="form-control" min="1" max="5" /><span asp-validation-for="Rating" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Comments" class="form-label"></label><textarea asp-for="Comments" class="form-control"></textarea><span asp-validation-for="Comments" class="text-danger"></span></div>
+<div class="mb-3 form-check"><input asp-for="IsResolved" class="form-check-input" /><label asp-for="IsResolved" class="form-check-label"></label></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

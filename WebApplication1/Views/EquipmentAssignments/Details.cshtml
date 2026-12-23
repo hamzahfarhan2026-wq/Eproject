@@ -1,0 +1,5 @@
+@model WebApplication1.Models.EquipmentAssignment
+@{ ViewData["Title"]="Equipment Assignment Details"; ViewData["ActiveController"]="EquipmentAssignments"; }
+<h2>Equipment Assignment Details</h2>
+<dl class="row"><dt class="col-sm-4">Connection</dt><dd class="col-sm-8">@Model.CustomerConnection?.ConnectionNumber</dd><dt class="col-sm-4">Product</dt><dd class="col-sm-8">@Model.Product?.Name</dd><dt class="col-sm-4">Assigned Date</dt><dd class="col-sm-8">@Model.AssignedDate.ToString("MMM dd, yyyy")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

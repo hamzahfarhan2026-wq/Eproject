@@ -1,0 +1,5 @@
+@model WebApplication1.Models.PlanRate
+@{ ViewData["Title"]="Plan Rate Details"; ViewData["ActiveController"]="PlanRates"; }
+<h2>Plan Rate Details</h2>
+<dl class="row"><dt class="col-sm-4">Service Plan</dt><dd class="col-sm-8">@Model.ServicePlan?.Name</dd><dt class="col-sm-4">Rate</dt><dd class="col-sm-8">@Model.RateAmount.ToString("C")</dd><dt class="col-sm-4">Start Date</dt><dd class="col-sm-8">@Model.StartDate.ToString("MMM dd, yyyy")</dd><dt class="col-sm-4">Active</dt><dd class="col-sm-8">@(Model.IsActive?"Yes":"No")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

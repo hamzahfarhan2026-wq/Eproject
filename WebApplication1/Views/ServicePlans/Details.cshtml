@@ -1,0 +1,5 @@
+@model WebApplication1.Models.ServicePlan
+@{ ViewData["Title"]="Service Plan Details"; ViewData["ActiveController"]="ServicePlans"; }
+<h2>Service Plan Details</h2>
+<dl class="row"><dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd><dt class="col-sm-4">Connection Type</dt><dd class="col-sm-8">@Model.ConnectionType?.Name</dd><dt class="col-sm-4">Speed</dt><dd class="col-sm-8">@Model.SpeedMbps Mbps</dd><dt class="col-sm-4">Active</dt><dd class="col-sm-8">@(Model.IsActive?"Yes":"No")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

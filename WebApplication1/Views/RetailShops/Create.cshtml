@@ -1,0 +1,11 @@
+@model WebApplication1.Models.RetailShop
+@{ ViewData["Title"]="Create Retail Shop"; ViewData["ActiveController"]="RetailShops"; }
+<h2>Create Retail Shop</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="ShopCode" class="form-label"></label><input asp-for="ShopCode" class="form-control" /><span asp-validation-for="ShopCode" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /><span asp-validation-for="Address" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ServiceAreaId" class="form-label"></label><select asp-for="ServiceAreaId" class="form-select" asp-items="ViewBag.ServiceAreaId"></select><span asp-validation-for="ServiceAreaId" class="text-danger"></span></div>
+<div class="mb-3 form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

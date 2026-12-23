@@ -1,0 +1,11 @@
+@model WebApplication1.Models.TechnicalWorkOrder
+@{ ViewData["Title"]="Create Technical Work Order"; ViewData["ActiveController"]="TechnicalWorkOrders"; }
+<h2>Create Technical Work Order</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="WorkOrderNumber" class="form-label"></label><input asp-for="WorkOrderNumber" class="form-control" /><span asp-validation-for="WorkOrderNumber" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ConnectionOrderId" class="form-label"></label><select asp-for="ConnectionOrderId" class="form-select" asp-items="ViewBag.ConnectionOrderId"></select><span asp-validation-for="ConnectionOrderId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="AssignedEmployeeId" class="form-label"></label><select asp-for="AssignedEmployeeId" class="form-select" asp-items="ViewBag.AssignedEmployeeId"></select><span asp-validation-for="AssignedEmployeeId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Status" class="form-label"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<WorkOrderStatus>()" class="form-select"></select><span asp-validation-for="Status" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ScheduledDate" class="form-label"></label><input asp-for="ScheduledDate" class="form-control" type="datetime-local" /><span asp-validation-for="ScheduledDate" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

@@ -1,0 +1,5 @@
+@model WebApplication1.Models.FeasibilityAssessment
+@{ ViewData["Title"]="Feasibility Assessment Details"; ViewData["ActiveController"]="FeasibilityAssessments"; }
+<h2>Feasibility Assessment Details</h2>
+<dl class="row"><dt class="col-sm-4">Connection Order</dt><dd class="col-sm-8">@Model.ConnectionOrder?.OrderNumber</dd><dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-@(Model.Status.ToString().ToLower())">@Model.Status</span></dd><dt class="col-sm-4">Is Feasible</dt><dd class="col-sm-8">@(Model.IsFeasible?"Yes":"No")</dd><dt class="col-sm-4">Assessor</dt><dd class="col-sm-8">@Model.AssessorName</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

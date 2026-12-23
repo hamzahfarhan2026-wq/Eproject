@@ -1,0 +1,9 @@
+@model IEnumerable<WebApplication1.Models.Payment>
+@{ ViewData["Title"]="Payments"; ViewData["ActiveController"]="Payments"; }
+<h2><i class="fa fa-money-bill-wave me-2"></i>Payments</h2><a asp-action="Create" class="btn btn-brown mb-3">Record Payment</a>
+<div class="table-responsive"><table class="table table-hover"><thead class="table-dark"><tr><th>Bill</th><th>Customer</th><th>Method</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@item.Bill?.BillNumber</td><td>@item.Bill?.Customer?.FullName</td><td>@item.PaymentMethod</td><td>@item.Amount.ToString("C")</td><td><span class="badge badge-@(item.Status.ToString().ToLower())">@item.Status</span></td><td>@item.PaymentDate.ToString("MMM dd")</td>
+<td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-brown"><i class="fa fa-eye"></i></a> <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-brown"><i class="fa fa-edit"></i></a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete?')"><i class="fa fa-trash"></i></a></td></tr>
+}
+</tbody></table></div>

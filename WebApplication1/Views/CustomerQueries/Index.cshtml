@@ -1,0 +1,9 @@
+@model IEnumerable<WebApplication1.Models.CustomerQuery>
+@{ ViewData["Title"]="Customer Queries"; ViewData["ActiveController"]="CustomerQueries"; }
+<h2><i class="fa fa-comment-dots me-2"></i>Customer Queries</h2><a asp-action="Create" class="btn btn-brown mb-3">Create Query</a>
+<div class="table-responsive"><table class="table table-hover"><thead class="table-dark"><tr><th>Subject</th><th>Customer</th><th>Status</th><th>Date</th><th>Assigned To</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@item.Subject</td><td>@item.Customer?.FullName</td><td>@item.Status</td><td>@item.QueryDate.ToString("MMM dd")</td><td>@item.AssignedEmployee?.FullName</td>
+<td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-brown"><i class="fa fa-eye"></i></a> <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-brown"><i class="fa fa-edit"></i></a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete?')"><i class="fa fa-trash"></i></a></td></tr>
+}
+</tbody></table></div>

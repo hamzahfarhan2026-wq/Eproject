@@ -1,0 +1,5 @@
+@model WebApplication1.Models.ConnectionHistory
+@{ ViewData["Title"]="Connection History Details"; ViewData["ActiveController"]="ConnectionHistory"; }
+<h2>Connection History Details</h2>
+<dl class="row"><dt class="col-sm-4">Connection</dt><dd class="col-sm-8">@Model.CustomerConnection?.ConnectionNumber</dd><dt class="col-sm-4">Changed At</dt><dd class="col-sm-8">@Model.ChangedAt.ToString("MMM dd, yyyy")</dd><dt class="col-sm-4">Old Status</dt><dd class="col-sm-8">@Model.OldStatus</dd><dt class="col-sm-4">New Status</dt><dd class="col-sm-8">@Model.NewStatus</dd><dt class="col-sm-4">Changed By</dt><dd class="col-sm-8">@Model.ChangedByEmployee?.FullName</dd></dl>
+<a asp-action="Index" class="btn btn-outline-secondary">Back</a>

@@ -1,0 +1,9 @@
+@model IEnumerable<WebApplication1.Models.ConnectionHistory>
+@{ ViewData["Title"]="Connection History"; ViewData["ActiveController"]="ConnectionHistory"; }
+<h2><i class="fa fa-history me-2"></i>Connection History</h2>
+<div class="table-responsive"><table class="table table-hover"><thead class="table-dark"><tr><th>Connection</th><th>Changed At</th><th>Old Status</th><th>New Status</th><th>Changed By</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@item.CustomerConnection?.ConnectionNumber</td><td>@item.ChangedAt.ToString("MMM dd, yyyy")</td><td>@item.OldStatus</td><td>@item.NewStatus</td><td>@item.ChangedByEmployee?.FullName</td>
+<td><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-brown"><i class="fa fa-eye"></i></a></td></tr>
+}
+</tbody></table></div>

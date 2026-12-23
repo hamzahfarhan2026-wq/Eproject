@@ -1,0 +1,17 @@
+@model WebApplication1.Models.Bill
+@{ ViewData["Title"]="Bill Details"; ViewData["ActiveController"]="Bills"; }
+<h2>Bill Details</h2>
+<dl class="row"><dt class="col-sm-4">Bill #</dt><dd class="col-sm-8">@Model.BillNumber</dd><dt class="col-sm-4">Customer</dt><dd class="col-sm-8">@Model.Customer?.FullName</dd><dt class="col-sm-4">Total</dt><dd class="col-sm-8">@Model.TotalAmount.ToString("C")</dd><dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-@(Model.Status.ToString().ToLower())">@Model.Status</span></dd></dl>
+<h6>Bill Items</h6>
+<table class="table"><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>
+@foreach (var bi in Model.BillItems) {
+<tr><td>@bi.Product?.Name</td><td>@bi.Quantity</td><td>@bi.UnitPrice.ToString("C")</td><td>@bi.Amount.ToString("C")</td></tr>
+}
+</tbody></table>
+<h6>Payments</h6>
+<table class="table"><thead><tr><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+@foreach (var p in Model.Payments) {
+<tr><td>@p.PaymentDate.ToString("MMM dd")</td><td>@p.PaymentMethod</td><td>@p.Amount.ToString("C")</td><td><span class="badge badge-@(p.Status.ToString().ToLower())">@p.Status</span></td></tr>
+}
+</tbody></table>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

@@ -1,8 +1,281 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model WebApplication1.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActiveController"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fa fa-tachometer-alt me-2 text-brown"></i>Dashboard</h2>
+        <p class="text-muted">Welcome back to the NEXUS Service Marketing System.</p>
+    </div>
+</div>
+
+@* Statistics Cards *@
+<div class="row mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-users icon"></i>
+                    <h3 class="number">@Model.TotalCustomers</h3>
+                    <div class="label">Total Customers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-user-tie icon"></i>
+                    <h3 class="number">@Model.TotalEmployees</h3>
+                    <div class="label">Total Employees</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-layer-group icon"></i>
+                    <h3 class="number">@Model.TotalServicePlans</h3>
+                    <div class="label">Service Plans</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-clipboard-list icon"></i>
+                    <h3 class="number">@Model.TotalConnectionOrders</h3>
+                    <div class="label">Connection Orders</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-hourglass-start icon"></i>
+                    <h3 class="number">@Model.PendingOrders</h3>
+                    <div class="label">Pending Orders</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-plug icon"></i>
+                    <h3 class="number">@Model.ActiveConnections</h3>
+                    <div class="label">Active Connections</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-file-invoice-dollar icon"></i>
+                    <h3 class="number">@Model.TotalBills</h3>
+                    <div class="label">Total Bills</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card border-top-brown">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa fa-money-bill-wave icon"></i>
+                    <h3 class="number">@Model.PendingPayments</h3>
+                    <div class="label">Pending Payments</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    @* Recent Connection Orders *@
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa fa-clipboard-list me-2"></i>Recent Connection Orders</h5>
+                <a asp-action="Index" asp-controller="ConnectionOrders" class="btn btn-sm btn-brown">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Plan</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentConnectionOrders)
+                            {
+                                <tr>
+                                    <td>@order.OrderNumber</td>
+                                    <td>@order.CustomerName</td>
+                                    <td>@order.ServicePlanName</td>
+                                    <td><span class="badge badge-@(order.Status.ToLower())">@order.Status</span></td>
+                                    <td>@order.OrderDate.ToString("MMM dd")</td>
+                                </tr>
+                            }
+                            @if (!Model.RecentConnectionOrders.Any())
+                            {
+                                <tr><td colspan="5" class="text-center text-muted py-3">No connection orders found.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Recent Bills *@
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa fa-file-invoice-dollar me-2"></i>Recent Bills</h5>
+                <a asp-action="Index" asp-controller="Bills" class="btn btn-sm btn-brown">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Bill #</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Due</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var bill in Model.RecentBills)
+                            {
+                                <tr>
+                                    <td>@bill.BillNumber</td>
+                                    <td>@bill.CustomerName</td>
+                                    <td>@bill.TotalAmount.ToString("C")</td>
+                                    <td><span class="badge badge-@(bill.Status.ToLower())">@bill.Status</span></td>
+                                    <td>@bill.DueDate.ToString("MMM dd")</td>
+                                </tr>
+                            }
+                            @if (!Model.RecentBills.Any())
+                            {
+                                <tr><td colspan="5" class="text-center text-muted py-3">No bills found.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Recent Work Orders *@
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fa fa-tools me-2"></i>Recent Work Orders</h5>
+                <a asp-action="Index" asp-controller="TechnicalWorkOrders" class="btn btn-sm btn-brown">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Work Order</th>
+                                <th>Customer</th>
+                                <th>Employee</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var wo in Model.RecentWorkOrders)
+                            {
+                                <tr>
+                                    <td>@wo.WorkOrderNumber</td>
+                                    <td>@wo.CustomerName</td>
+                                    <td>@wo.EmployeeName</td>
+                                    <td><span class="badge badge-@(wo.Status.ToLower())">@wo.Status</span></td>
+                                    <td>@wo.ScheduledDate.ToString("MMM dd")</td>
+                                </tr>
+                            }
+                            @if (!Model.RecentWorkOrders.Any())
+                            {
+                                <tr><td colspan="5" class="text-center text-muted py-3">No work orders found.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Quick Actions *@
+    <div class="col-lg-6 col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fa fa-bolt me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @if (User.IsInRole("Admin") || User.IsInRole("RetailEmployee"))
+                    {
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="Customers" class="btn btn-brown w-100">
+                                <i class="fa fa-user-plus me-2"></i>New Customer
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="ConnectionOrders" class="btn btn-brown w-100">
+                                <i class="fa fa-clipboard-list me-2"></i>New Connection Order
+                            </a>
+                        </div>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Accounts"))
+                    {
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="Bills" class="btn btn-brown w-100">
+                                <i class="fa fa-file-invoice-dollar me-2"></i>New Bill
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="Payments" class="btn btn-brown w-100">
+                                <i class="fa fa-money-bill-wave me-2"></i>Record Payment
+                            </a>
+                        </div>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Technical"))
+                    {
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="FeasibilityAssessments" class="btn btn-brown w-100">
+                                <i class="fa fa-clipboard-check me-2"></i>New Assessment
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a asp-action="Create" asp-controller="TechnicalWorkOrders" class="btn btn-brown w-100">
+                                <i class="fa fa-tools me-2"></i>New Work Order
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

@@ -1,0 +1,9 @@
+@model WebApplication1.Models.CustomerDocument
+@{ ViewData["Title"]="Create Customer Document"; ViewData["ActiveController"]="CustomerDocuments"; }
+<h2>Create Customer Document</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="CustomerId" class="form-label"></label><select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerId"></select><span asp-validation-for="CustomerId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="DocumentType" class="form-label"></label><input asp-for="DocumentType" class="form-control" /><span asp-validation-for="DocumentType" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="DocumentNumber" class="form-label"></label><input asp-for="DocumentNumber" class="form-control" /><span asp-validation-for="DocumentNumber" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="FilePath" class="form-label"></label><input asp-for="FilePath" class="form-control" /><span asp-validation-for="FilePath" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

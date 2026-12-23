@@ -1,0 +1,9 @@
+@model WebApplication1.Models.PlanRate
+@{ ViewData["Title"]="Edit Plan Rate"; ViewData["ActiveController"]="PlanRates"; }
+<h2>Edit Plan Rate</h2>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="ServicePlanId" class="form-label"></label><select asp-for="ServicePlanId" class="form-select" asp-items="ViewBag.ServicePlanId"></select><span asp-validation-for="ServicePlanId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="RateAmount" class="form-label"></label><input asp-for="RateAmount" class="form-control" /><span asp-validation-for="RateAmount" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="StartDate" class="form-label"></label><input asp-for="StartDate" class="form-control" type="date" /><span asp-validation-for="StartDate" class="text-danger"></span></div>
+<div class="mb-3 form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+<button type="submit" class="btn btn-brown">Save</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

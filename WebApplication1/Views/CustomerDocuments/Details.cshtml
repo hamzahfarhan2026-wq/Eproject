@@ -1,0 +1,5 @@
+@model WebApplication1.Models.CustomerDocument
+@{ ViewData["Title"]="Document Details"; ViewData["ActiveController"]="CustomerDocuments"; }
+<h2>Customer Document Details</h2>
+<dl class="row"><dt class="col-sm-4">Customer</dt><dd class="col-sm-8">@Model.Customer?.FullName</dd><dt class="col-sm-4">Doc Type</dt><dd class="col-sm-8">@Model.DocumentType</dd><dt class="col-sm-4">Doc Number</dt><dd class="col-sm-8">@Model.DocumentNumber</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

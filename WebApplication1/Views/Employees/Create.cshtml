@@ -1,0 +1,13 @@
+@model WebApplication1.Models.Employee
+@{ ViewData["Title"]="Create Employee"; ViewData["ActiveController"]="Employees"; }
+<h2>Create Employee</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="EmployeeCode" class="form-label"></label><input asp-for="EmployeeCode" class="form-control" /><span asp-validation-for="EmployeeCode" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Status" class="form-label"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<EmployeeStatus>()" class="form-select"></select><span asp-validation-for="Status" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Salary" class="form-label"></label><input asp-for="Salary" class="form-control" /><span asp-validation-for="Salary" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="RetailShopId" class="form-label"></label><select asp-for="RetailShopId" class="form-select" asp-items="ViewBag.RetailShopId"></select><span asp-validation-for="RetailShopId" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

@@ -1,0 +1,5 @@
+@model WebApplication1.Models.CustomerFeedback
+@{ ViewData["Title"]="Feedback Details"; ViewData["ActiveController"]="CustomerFeedback"; }
+<h2>Customer Feedback Details</h2>
+<dl class="row"><dt class="col-sm-4">Customer</dt><dd class="col-sm-8">@Model.Customer?.FullName</dd><dt class="col-sm-4">Rating</dt><dd class="col-sm-8">@Model.Rating / 5</dd><dt class="col-sm-4">Resolved</dt><dd class="col-sm-8">@(Model.IsResolved?"Yes":"No")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

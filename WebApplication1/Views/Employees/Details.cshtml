@@ -1,0 +1,5 @@
+@model WebApplication1.Models.Employee
+@{ ViewData["Title"]="Employee Details"; ViewData["ActiveController"]="Employees"; }
+<h2>Employee Details</h2>
+<dl class="row"><dt class="col-sm-4">Code</dt><dd class="col-sm-8">@Model.EmployeeCode</dd><dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.FullName</dd><dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Email</dd><dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-@(Model.Status.ToString().ToLower())">@Model.Status</span></dd><dt class="col-sm-4">Retail Shop</dt><dd class="col-sm-8">@Model.RetailShop?.Name</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

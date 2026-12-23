@@ -1,0 +1,5 @@
+@model WebApplication1.Models.Bill
+@{ ViewData["Title"]="Delete Bill"; ViewData["ActiveController"]="Bills"; }
+<h2>Delete Bill</h2><h3>Are you sure?</h3>
+<dl class="row"><dt class="col-sm-4">Bill #</dt><dd class="col-sm-8">@Model.BillNumber</dd></dl>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button type="submit" class="btn btn-danger">Delete</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

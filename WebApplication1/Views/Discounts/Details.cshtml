@@ -1,0 +1,7 @@
+@model WebApplication1.Models.Discount
+@{
+    ViewData["Title"] = "Discount Details"; ViewData["ActiveController"] = "Discounts";
+}
+<h2>Discount Details</h2>
+<dl class="row"><dt class="col-sm-4">Code</dt><dd class="col-sm-8">@Model.Code</dd><dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd><dt class="col-sm-4">Type</dt><dd class="col-sm-8">@Model.DiscountType</dd><dt class="col-sm-4">Amount</dt><dd class="col-sm-8">@Model.Amount.ToString("C")</dd><dt class="col-sm-4">Active</dt><dd class="col-sm-8">@(Model.IsActive ? "Yes" : "No")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

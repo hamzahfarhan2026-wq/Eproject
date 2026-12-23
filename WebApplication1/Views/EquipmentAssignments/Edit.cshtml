@@ -1,0 +1,8 @@
+@model WebApplication1.Models.EquipmentAssignment
+@{ ViewData["Title"]="Edit Equipment Assignment"; ViewData["ActiveController"]="EquipmentAssignments"; }
+<h2>Edit Equipment Assignment</h2>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="CustomerConnectionId" class="form-label"></label><select asp-for="CustomerConnectionId" class="form-select" asp-items="ViewBag.CustomerConnectionId"></select><span asp-validation-for="CustomerConnectionId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ProductId" class="form-label"></label><select asp-for="ProductId" class="form-select" asp-items="ViewBag.ProductId"></select><span asp-validation-for="ProductId" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control"></textarea><span asp-validation-for="Notes" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Save</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

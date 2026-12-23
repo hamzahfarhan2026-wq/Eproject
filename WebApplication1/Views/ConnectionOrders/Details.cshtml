@@ -1,0 +1,5 @@
+@model WebApplication1.Models.ConnectionOrder
+@{ ViewData["Title"]="Connection Order Details"; ViewData["ActiveController"]="ConnectionOrders"; }
+<h2>Connection Order Details</h2>
+<dl class="row"><dt class="col-sm-4">Order #</dt><dd class="col-sm-8">@Model.OrderNumber</dd><dt class="col-sm-4">Customer</dt><dd class="col-sm-8">@Model.Customer?.FullName</dd><dt class="col-sm-4">Service Plan</dt><dd class="col-sm-8">@Model.ServicePlan?.Name</dd><dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-@(Model.Status.ToString().ToLower())">@Model.Status</span></dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

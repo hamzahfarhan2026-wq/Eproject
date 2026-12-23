@@ -1,0 +1,5 @@
+@model WebApplication1.Models.TechnicalWorkOrder
+@{ ViewData["Title"]="Delete Work Order"; ViewData["ActiveController"]="TechnicalWorkOrders"; }
+<h2>Delete Technical Work Order</h2><h3>Are you sure?</h3>
+<dl class="row"><dt class="col-sm-4">Work Order #</dt><dd class="col-sm-8">@Model.WorkOrderNumber</dd></dl>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button type="submit" class="btn btn-danger">Delete</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

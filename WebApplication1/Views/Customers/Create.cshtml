@@ -1,0 +1,12 @@
+@model WebApplication1.Models.Customer
+@{ ViewData["Title"]="Create Customer"; ViewData["ActiveController"]="Customers"; }
+<h2>Create Customer</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="CustomerCode" class="form-label"></label><input asp-for="CustomerCode" class="form-control" /><span asp-validation-for="CustomerCode" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Address" class="form-label"></label><input asp-for="Address" class="form-control" /><span asp-validation-for="Address" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="CityId" class="form-label"></label><select asp-for="CityId" class="form-select" asp-items="ViewBag.CityId"></select><span asp-validation-for="CityId" class="text-danger"></span></div>
+<button type="submit" class="btn btn-brown">Create</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>

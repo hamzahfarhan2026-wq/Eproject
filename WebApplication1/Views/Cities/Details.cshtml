@@ -1,0 +1,17 @@
+@model WebApplication1.Models.City
+@{
+    ViewData["Title"] = "City Details";
+    ViewData["ActiveController"] = "Cities";
+}
+<h2>City Details</h2>
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd>
+            <dt class="col-sm-4">Region</dt><dd class="col-sm-8">@Model.Region</dd>
+            <dt class="col-sm-4">Created</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("MMM dd, yyyy")</dd>
+        </dl>
+    </div>
+</div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

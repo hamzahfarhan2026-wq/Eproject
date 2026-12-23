@@ -1,48 +1,194 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebApplication1</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - NEXUS Service Marketing</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebApplication1</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
+<body class="d-flex h-100">
+    @* Top Navbar *@
+    <nav class="navbar navbar-expand navbar-dark bg-black fixed-top">
+        <div class="container-fluid">
+            <button class="btn btn-link btn-sm text-white order-1 order-md-0 me-3" id="sidebarToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+            <a class="navbar-brand me-auto" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fa fa-network-wired me-2"></i>NEXUS Service Marketing
+            </a>
+            <form class="d-none d-sm-inline-block form-inline my-auto">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search..." />
+                    <button class="btn btn-brown" type="button"><i class="fa fa-search"></i></button>
                 </div>
+            </form>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fa fa-user-circle me-1"></i>@User.Identity?.Name
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li><a class="dropdown-item" asp-area="" asp-controller="Users" asp-action="Index">Manage Users</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="Roles" asp-action="Index">Manage Roles</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                        }
+                        <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Manage">Profile</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><form class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-link text-danger p-0 m-0">Logout</button>
+                        </form></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    @* Sidebar *@
+    <div id="wrapper">
+        <div class="bg-black" id="sidebar-wrapper">
+            <div class="sidebar-heading p-4 text-white">
+                <i class="fa fa-network-wired me-2"></i>NEXUS Admin
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+            <div class="list-group list-group-flush">
+                @* Dashboard *@
+                <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Home" ? "active" : "")">
+                    <i class="fa fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+
+                @* Customer Management *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Customers</div>
+                <a href="@Url.Action("Index", "Customers")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Customers" ? "active" : "")">
+                    <i class="fa fa-users me-2"></i>Customers
+                </a>
+                <a href="@Url.Action("Index", "CustomerConnections")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "CustomerConnections" ? "active" : "")">
+                    <i class="fa fa-plug me-2"></i>Customer Connections
+                </a>
+                <a href="@Url.Action("Index", "ConnectionOrders")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "ConnectionOrders" ? "active" : "")">
+                    <i class="fa fa-clipboard-list me-2"></i>Connection Orders
+                </a>
+
+                @* Service Management *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Services</div>
+                <a href="@Url.Action("Index", "ConnectionTypes")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "ConnectionTypes" ? "active" : "")">
+                    <i class="fa fa-layer-group me-2"></i>Connection Types
+                </a>
+                <a href="@Url.Action("Index", "ServicePlans")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "ServicePlans" ? "active" : "")">
+                    <i class="fa fa-layer-group me-2"></i>Service Plans
+                </a>
+                <a href="@Url.Action("Index", "PlanRates")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "PlanRates" ? "active" : "")">
+                    <i class="fa fa-tag me-2"></i>Plan Rates
+                </a>
+                <a href="@Url.Action("Index", "Cities")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Cities" ? "active" : "")">
+                    <i class="fa fa-city me-2"></i>Cities
+                </a>
+                <a href="@Url.Action("Index", "ServiceAreas")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "ServiceAreas" ? "active" : "")">
+                    <i class="fa fa-map-marked-alt me-2"></i>Service Areas
+                </a>
+                <a href="@Url.Action("Index", "RetailShops")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "RetailShops" ? "active" : "")">
+                    <i class="fa fa-store me-2"></i>Retail Shops
+                </a>
+
+                @* Technical *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Technical</div>
+                <a href="@Url.Action("Index", "FeasibilityAssessments")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "FeasibilityAssessments" ? "active" : "")">
+                    <i class="fa fa-clipboard-check me-2"></i>Feasibility Assessments
+                </a>
+                <a href="@Url.Action("Index", "TechnicalWorkOrders")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "TechnicalWorkOrders" ? "active" : "")">
+                    <i class="fa fa-tools me-2"></i>Technical Work Orders
+                </a>
+                <a href="@Url.Action("Index", "ConnectionHistory")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "ConnectionHistory" ? "active" : "")">
+                    <i class="fa fa-history me-2"></i>Connection History
+                </a>
+
+                @* Billing *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Billing</div>
+                <a href="@Url.Action("Index", "Bills")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Bills" ? "active" : "")">
+                    <i class="fa fa-file-invoice-dollar me-2"></i>Bills
+                </a>
+                <a href="@Url.Action("Index", "Payments")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Payments" ? "active" : "")">
+                    <i class="fa fa-money-bill-wave me-2"></i>Payments
+                </a>
+                <a href="@Url.Action("Index", "BillItems")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "BillItems" ? "active" : "")">
+                    <i class="fa fa-list-ul me-2"></i>Bill Items
+                </a>
+                <a href="@Url.Action("Index", "Discounts")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Discounts" ? "active" : "")">
+                    <i class="fa fa-percentage me-2"></i>Discounts
+                </a>
+
+                @* Inventory & Procurement *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Inventory</div>
+                <a href="@Url.Action("Index", "Products")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Products" ? "active" : "")">
+                    <i class="fa fa-box me-2"></i>Products
+                </a>
+                <a href="@Url.Action("Index", "EquipmentAssignments")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "EquipmentAssignments" ? "active" : "")">
+                    <i class="fa fa-mobile-alt me-2"></i>Equipment Assignments
+                </a>
+                <a href="@Url.Action("Index", "Vendors")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Vendors" ? "active" : "")">
+                    <i class="fa fa-truck me-2"></i>Vendors
+                </a>
+                <a href="@Url.Action("Index", "Purchases")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Purchases" ? "active" : "")">
+                    <i class="fa fa-shopping-cart me-2"></i>Purchases
+                </a>
+                <a href="@Url.Action("Index", "PurchaseItems")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "PurchaseItems" ? "active" : "")">
+                    <i class="fa fa-box-open me-2"></i>Purchase Items
+                </a>
+
+                @* Support *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Support</div>
+                <a href="@Url.Action("Index", "CustomerQueries")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "CustomerQueries" ? "active" : "")">
+                    <i class="fa fa-comment-dots me-2"></i>Customer Queries
+                </a>
+                <a href="@Url.Action("Index", "CustomerFeedback")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "CustomerFeedback" ? "active" : "")">
+                    <i class="fa fa-star me-2"></i>Customer Feedback
+                </a>
+                <a href="@Url.Action("Index", "CustomerDocuments")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "CustomerDocuments" ? "active" : "")">
+                    <i class="fa fa-file-alt me-2"></i>Customer Documents
+                </a>
+
+                @* HR *@
+                <div class="list-group-item bg-secondary-black text-white small text-uppercase fw-bold py-2">Human Resources</div>
+                <a href="@Url.Action("Index", "Employees")" class="list-group-item list-group-item-action bg-black text-white @(ViewData["ActiveController"] == "Employees" ? "active" : "")">
+                    <i class="fa fa-user-tie me-2"></i>Employees
+                </a>
+            </div>
+        </div>
+
+        @* Page Content *@
+        <div id="page-content-wrapper">
+            <div class="container-fluid mt-5">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @RenderBody()
+            </div>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebApplication1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="bg-dark-brown text-white py-4 mt-5">
+        <div class="container text-center">
+            <span class="small">© 2026 NEXUS Service Marketing System. All rights reserved.</span>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

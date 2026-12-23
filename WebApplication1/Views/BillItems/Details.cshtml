@@ -1,0 +1,5 @@
+@model WebApplication1.Models.BillItem
+@{ ViewData["Title"]="Bill Item Details"; ViewData["ActiveController"]="BillItems"; }
+<h2>Bill Item Details</h2>
+<dl class="row"><dt class="col-sm-4">Bill</dt><dd class="col-sm-8">@Model.Bill?.BillNumber</dd><dt class="col-sm-4">Product</dt><dd class="col-sm-8">@Model.Product?.Name</dd><dt class="col-sm-4">Quantity</dt><dd class="col-sm-8">@Model.Quantity</dd><dt class="col-sm-4">Amount</dt><dd class="col-sm-8">@Model.Amount.ToString("C")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brown">Edit</a><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

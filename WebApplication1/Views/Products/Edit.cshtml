@@ -1,0 +1,11 @@
+@model WebApplication1.Models.Product
+@{ ViewData["Title"]="Edit Product"; ViewData["ActiveController"]="Products"; }
+<h2>Edit Product</h2>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="text-danger"></div>
+<div class="mb-3"><label asp-for="ProductCode" class="form-label"></label><input asp-for="ProductCode" class="form-control" /><span asp-validation-for="ProductCode" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Description" class="form-label"></label><input asp-for="Description" class="form-control" /><span asp-validation-for="Description" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="StockQuantity" class="form-label"></label><input asp-for="StockQuantity" class="form-control" /><span asp-validation-for="StockQuantity" class="text-danger"></span></div>
+<div class="mb-3 form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+<button type="submit" class="btn btn-brown">Save</button><a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a></form>
